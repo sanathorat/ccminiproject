@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Smart LMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎓 Smart LMS</h2>
+                <p id="userEmail"></p>
+                <p id="userSubject"></p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="assignments">
+                    📚 Assignments
+                </a>
+                <a href="#" class="nav-item" data-section="submissions">
+                    📝 Submissions
+                </a>
+                <a href="#" class="nav-item" data-section="tests">
+                    ✏️ Tests
+                </a>
+                <a href="#" class="nav-item" data-section="notes">
+                    📖 Notes
+                </a>
+                <a href="#" class="nav-item" data-section="notifications">
+                    🔔 Announcements
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    📊 Analytics
+                </a>
+            </nav>
+
+            <button id="logoutBtn" class="btn btn-danger">Logout</button>
+        </aside>
+
+        <main class="main-content">
+            <div id="assignments" class="section active">
+                <h1>📚 Assignments</h1>
+
+                <button id="createAssignmentBtn" class="btn btn-primary">+ Create Assignment</button>
+
+                <div id="assignmentsList" class="cards-grid"></div>
+            </div>
+
+            <div id="submissions" class="section">
+                <h1>📝 Student Submissions</h1>
+                <div id="submissionsList"></div>
+            </div>
+
+            <div id="tests" class="section">
+                <h1>✏️ Tests</h1>
+
+                <button id="createTestBtn" class="btn btn-primary">+ Create Test</button>
+
+                <div id="testsList" class="cards-grid"></div>
+            </div>
+
+            <div id="notes" class="section">
+                <h1>📖 Notes</h1>
+
+                <button id="createNoteBtn" class="btn btn-primary">+ Upload Note</button>
+
+                <div id="notesList" class="cards-grid"></div>
+            </div>
+
+            <div id="notifications" class="section">
+                <h1>🔔 Announcements</h1>
+
+                <button id="createNotificationBtn" class="btn btn-primary">+ Send Announcement</button>
+
+                <div id="notificationsList" class="notifications-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="assignmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create Assignment</h2>
+            <form id="assignmentForm">
+                <div class="form-group">
+                    <label for="assignmentTitle">Title</label>
+                    <input type="text" id="assignmentTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="assignmentDueDate">Due Date</label>
+                    <input type="datetime-local" id="assignmentDueDate" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Assignment</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="testModal" class="modal">
+        <div class="modal-content large">
+            <span class="close">&times;</span>
+            <h2>Create Test</h2>
+            <form id="testForm">
+                <div class="form-group">
+                    <label for="testTitle">Title</label>
+                    <input type="text" id="testTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="testDuration">Duration (minutes)</label>
+                    <input type="number" id="testDuration" min="1" required>
+                </div>
+
+                <h3>Questions</h3>
+                <div id="questionsContainer"></div>
+
+                <button type="button" id="addQuestionBtn" class="btn btn-secondary">+ Add Question</button>
+                <button type="submit" class="btn btn-primary">Create Test</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="noteModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Upload Note</h2>
+            <form id="noteForm">
+                <div class="form-group">
+                    <label for="noteTitle">Title</label>
+                    <input type="text" id="noteTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="noteContent">Content</label>
+                    <textarea id="noteContent" rows="10" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Upload Note</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="notificationModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Send Announcement</h2>
+            <form id="notificationForm">
+                <div class="form-group">
+                    <label for="notificationMessage">Message</label>
+                    <textarea id="notificationMessage" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="notificationType">Type</label>
+                    <select id="notificationType" required>
+                        <option value="assignment">Assignment</option>
+                        <option value="test">Test</option>
+                        <option value="announcement">General Announcement</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Announcement</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="gradeModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Grade Submission</h2>
+            <div id="submissionDetails"></div>
+            <form id="gradeForm">
+                <div class="form-group">
+                    <label for="marks">Marks</label>
+                    <input type="number" id="marks" min="0" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label for="feedback">Feedback</label>
+                    <textarea id="feedback" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Grade</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="teacher.js"></script>
+</body>
+</html>

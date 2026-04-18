@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - Smart LMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎓 Smart LMS</h2>
+                <p id="userEmail"></p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="overview">
+                    👁️ Overview
+                </a>
+                <a href="#" class="nav-item" data-section="average-marks">
+                    📊 Average Marks
+                </a>
+                <a href="#" class="nav-item" data-section="pass-fail">
+                    🥧 Pass vs Fail
+                </a>
+                <a href="#" class="nav-item" data-section="test-scores">
+                    📈 Test Scores
+                </a>
+                <a href="#" class="nav-item" data-section="submission-count">
+                    📝 Submission Count
+                </a>
+                <a href="#" class="nav-item" data-section="weak-students">
+                    🚨 Weak Students
+                </a>
+                <a href="#" class="nav-item" data-section="leaderboard">
+                    🏆 Leaderboard
+                </a>
+                <a href="teacher.html" class="nav-item" style="margin-top: auto;">
+                    ← Back to Dashboard
+                </a>
+            </nav>
+
+            <button id="logoutBtn" class="btn btn-danger">Logout</button>
+        </aside>
+
+        <main class="main-content">
+            <h1>📊 Analytics Dashboard</h1>
+
+            <div id="overview" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Students</h3>
+                        <p id="totalStudents" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Assignments</h3>
+                        <p id="totalAssignments" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Average Marks</h3>
+                        <p id="averageMarks" class="stat-value">0%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pass Rate</h3>
+                        <p id="passRate" class="stat-value">0%</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="average-marks" class="section">
+                <div class="chart-container">
+                    <h2>Average Marks by Assignment (Bar Chart)</h2>
+                    <canvas id="marksChart"></canvas>
+                </div>
+            </div>
+
+            <div id="pass-fail" class="section">
+                <div class="chart-container">
+                    <h2>Pass vs Fail Ratio (Pie Chart)</h2>
+                    <canvas id="passFailChart"></canvas>
+                </div>
+            </div>
+
+            <div id="test-scores" class="section">
+                <div class="chart-container">
+                    <h2>Test Performance Trends (Line Chart)</h2>
+                    <canvas id="testTrendsChart"></canvas>
+                </div>
+            </div>
+
+            <div id="submission-count" class="section">
+                <div class="chart-container">
+                    <h2>Submission Statistics (Bar Chart)</h2>
+                    <canvas id="submissionStatsChart"></canvas>
+                </div>
+            </div>
+
+            <div id="weak-students" class="section">
+                <h2>🚨 Students Needing Attention (Marks &lt; 40)</h2>
+                <div id="weakStudentsList" class="cards-grid"></div>
+            </div>
+
+            <div id="leaderboard" class="section">
+                <h2>🏆 Top Performers (Leaderboard)</h2>
+                <div id="topStudentsList" class="cards-grid"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="analytics.js"></script>
+</body>
+</html>
